@@ -30,16 +30,14 @@ dev-workflow  ← npm install copies docs into each repo above
 A domain lives entirely in text files. The engine reads them at runtime — no compilation, no code changes needed to update domain logic.
 
 ```
-<domain-root>/
-├── domain.yml              ← manifest: name, PSM type, input/output schema, knowledge paths
-├── ontology/
-│   └── domain.yml          ← entity types, relationships, enumerations
-└── <topic>/
-    └── <psm>/
-        ├── norms.yml       ← thresholds, rules, norms
-        ├── abstraction.md  ← how to map raw observations to abstract concepts
-        ├── evaluation.md   ← how to judge the abstractions
-        └── selection.md    ← optional: filters norms to those relevant to this case
+<model-root>/
+├── knowledge-model.yml     ← model identity: name, optional imports and layer overrides
+├── domain/
+│   └── schema.yml          ← entity types, relationships, enumerations
+├── inference/
+│   └── *.yml / *.md        ← norms, abstraction, evaluation, selection knowledge
+└── task/
+    └── *.yml               ← task definitions: PSM template, role mappings, input/output schema
 ```
 
 ### Engine layer
@@ -121,7 +119,7 @@ Client (HTTP or CLI)
         ▼
   runner / api-runtime
         │
-        │  loads domain.yml → builds catalog
+        │  loads knowledge-model.yml and task/*.yml → builds catalog
         │  builds InferenceProvider
         ▼
    RuntimeEngine.execute()
