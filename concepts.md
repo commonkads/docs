@@ -23,7 +23,7 @@ A PSM defines the implementation steps of a knowledge task — the control struc
 This CommonKADS platform (currently) provides three built-in templates:
 
 ### Assessment
-> "Is this observation valid, within range, or meets criteria?"
+> "Is this observation valid, within range, or meeting criteria?"
 
 Steps: **obtain → specify → abstract → evaluate → conclude**
 
@@ -38,10 +38,10 @@ Example domains: vital signs validity, lab value assessment, compliance checking
 ### Diagnosis
 > "What is the root cause of this problem?"
 
-Steps: **observe → hypothesise → verify → conclude**
+Steps: **observe → hypothesize → verify → conclude**
 
 - **observe** — load the fault catalog and normalize the symptoms
-- **hypothesise** — deterministically generate candidate hypotheses from the catalog
+- **hypothesize** — deterministically generate candidate hypotheses from the catalog
 - **verify** — LLM evaluates which hypotheses are supported by the observations
 - **conclude** — select the most likely root cause
 

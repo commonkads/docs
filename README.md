@@ -2,7 +2,7 @@
 
 > **Disclaimer:** This project is an independent open-source software implementation inspired by the CommonKADS knowledge engineering methodology (Schreiber et al.). It is not affiliated with or endorsed by the original methodology authors or any third-party trademark holders.
 
-CommonKADS is a TypeScript platform for building knowledge-intensive applications. It separates domain knowledge from code and uses an LLM at runtime to reason over that knowledge and produce auditable, traceable results. Domain models (rules, decision tables, etc.) and ontologies (data types and relationships) live as plain text files authored by domain experts. It is grounded in the CommonKADS knowledge engineering methodlogy.
+CommonKADS is a TypeScript platform for building knowledge-intensive applications. It separates domain knowledge from code and uses an LLM at runtime to reason over that knowledge and produce auditable, traceable results. Domain models (rules, decision tables, etc.) and ontologies (data types and relationships) live as plain text files authored by domain experts. It is grounded in the CommonKADS knowledge engineering methodology.
 
 ## Quick navigation
 
@@ -11,6 +11,7 @@ CommonKADS is a TypeScript platform for building knowledge-intensive application
 | Understand the architecture | [architecture.md](architecture.md) |
 | Run your first domain | [getting-started.md](getting-started.md) |
 | Learn the core concepts | [concepts.md](concepts.md) |
+| Intro to CommonKADS' Conceptual Modeling Language (CML) | [cml.md](cml.md) |
 | Create a new knowledge domain | [getting-started.md#creating-a-new-domain](getting-started.md#creating-a-new-domain) |
 | Deploy the REST API | [getting-started.md#deploying-the-rest-api](getting-started.md#deploying-the-rest-api) |
 

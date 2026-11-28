@@ -64,7 +64,7 @@ execute(psm, input, context)
 | Template | Steps | Typical use |
 |----------|-------|------------|
 | Assessment | obtain → specify → abstract → evaluate → conclude | "Is this observation valid/within range?" |
-| Diagnosis | observe → hypothesise → verify → conclude | "What is the root cause of this problem?" |
+| Diagnosis | observe → hypothesize → verify → conclude | "What is the root cause of this problem?" |
 | Monitoring | observe → compare → evaluate → conclude | "Is this metric within threshold?" |
 
 Domain subclasses override only the specific step hooks they need. Deterministic steps (like filtering norms to those relevant to the current case) run as plain code; inference steps are handed to the LLM.
