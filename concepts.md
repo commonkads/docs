@@ -71,11 +71,11 @@ A knowledge model is the collection of knowledge that describes a domain. The en
 
 ### Model structure (local file store)
 
-Every model starts with a **`model.yml`** file — the manifest that declares the model's identity, its PSM template, its input/output schema, and references to the knowledge it contains.
+Every model starts with a **`knowledge-model.yml`** file — the manifest that declares the model's identity and, optionally, its imports and layer overrides.
 
 A model can then have any combination of three kinds of knowledge, each in its own subdirectory:
 
-- **`ontology/`** — zero or more ontology files  
+- **`domain/`** — zero or more domain files  
   An ontology defines the vocabulary of a domain: the entity types, their attributes, enumerations, and the relationships between them. It is the shared conceptual model that all other knowledge in the domain refers to. Ontology files can be authored in multiple formats depending on the required level of formalization:
   - **Markdown** — prose descriptions of concepts and relationships; readable by domain experts and LLMs alike
   - **YAML** — structured entity and relationship definitions; suitable for most practical domains
@@ -93,8 +93,8 @@ A model can then have any combination of three kinds of knowledge, each in its o
 
 ```
 <model-root>/
-├── model.yml
-├── ontology/
+├── knowledge-model.yml
+├── domain/
 │   └── *.yml / *.md / *.ttl
 ├── task/
 │   └── *.yml
@@ -102,7 +102,7 @@ A model can then have any combination of three kinds of knowledge, each in its o
     └── *.yml / *.md
 ```
 
-The engine does not prescribe file names or how many files of each kind a model has — `model.yml` declares the references, and the catalog resolves them from whatever storage backend is in use.
+The engine does not prescribe file names or how many files of each kind a model has — each task's `role-mappings` declares the references, and the catalog resolves them from whatever storage backend is in use.
 
 ## Incremental formalization
 
