@@ -29,7 +29,7 @@ CommonKADS is a TypeScript platform for building knowledge-intensive application
 
 | Repo | Purpose |
 |------|---------|
-| [api-runtime](https://github.com/commonkads/api-runtime) | Docker REST API — HTTP wrapper around the engine (planned) |
+| [api-runtime](https://github.com/commonkads/api-runtime) | Docker REST API — HTTP wrapper around the engine |
 | [api-author](https://github.com/commonkads/api-author) | Docker REST API for knowledge authoring (planned) |
 | [app-studio](https://github.com/commonkads/app-studio) | Single-page app for knowledge management and testing; calls `api-author` and `api-runtime` (planned) |
 

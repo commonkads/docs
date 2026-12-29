@@ -59,6 +59,10 @@ Steps: **observe → compare → evaluate → conclude**
 
 Example domains: server monitoring, IoT sensor thresholds, SLA tracking.
 
+### Declared data flow between steps
+
+In CommonKADS, the steps of a method form an inference structure: each inference consumes some knowledge roles and produces others, and what one produces flows into the next. The engine makes that structure explicit. A step can declare the static knowledge it needs (`inputRoles`), the values from earlier steps it depends on (`dynamicInputRoles`), and the values it must produce (`outputRoles`). The engine passes the dynamic inputs to the step and checks the declared outputs, so a step that omits a promised result fails immediately, naming the missing role, instead of passing a gap downstream.
+
 ### Why PSM templates improve LLM quality
 
 Decomposing a task into focused steps has a direct effect on reasoning quality. Each step asks the LLM a narrow, well-scoped question — "abstract these observations into categories" or "evaluate these abstractions against these criteria" — rather than asking it to solve the entire problem in one pass. A focused prompt with a small, relevant slice of knowledge is easier to reason about correctly than a broad prompt that mixes multiple concerns.
@@ -128,4 +132,4 @@ For deterministic steps, re-running with the same document versions will produce
 
 ## Provider independence
 
-The engine defines three small interfaces (`IInferenceProvider`, `IFileStore`, `IKnowledgeStore`). Provider packages implement these interfaces and register themselves at startup. Swapping from Ollama to Claude to Bedrock requires only a configuration change — no changes to domain code or knowledge files.
+The engine defines small interfaces for the outside world (`InferenceProvider`, `IStorageBackend`, `ICatalog`). Provider packages implement these interfaces and register themselves at startup. Swapping from Ollama to Claude to Bedrock requires only a configuration change — no changes to domain code or knowledge files.
