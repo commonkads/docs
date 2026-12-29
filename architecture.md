@@ -10,13 +10,13 @@ knowledge-examples  ← (no code dependency — knowledge files only)
        │                                    (register at startup)
        ├──► runner (CLI)
        │
-       ├──► author (CLI, planned)
+       ├──► author (CLI)
        │       │
        │       └──► api-author (Docker REST API, planned)
        │                   │
        │                   ├──────────────────────────────► app-studio (SPA, planned)
        │                                                        ▲
-       └──► api-runtime (Docker REST API, planned)  ─────────────┘
+       └──► api-runtime (Docker REST API)  ─────────────────────┘
 
 dev-workflow  ← npm install copies docs into each repo above
 ```
@@ -50,9 +50,11 @@ execute(psm, input, context)
   ├─ psm.initializeState(input)
   │
   └─ loop until psm.getNextStep() returns null:
+       ├─ resolve the step's dynamic input roles from state (fail if one is missing)
        ├─ fetch knowledge files referenced by this step (parallel)
        ├─ if deterministic step → pass knowledge text back to PSM directly
-       └─ if LLM step → build prompt → call InferenceProvider → fold result into state
+       ├─ if LLM step → build prompt (with the resolved inputs) → call InferenceProvider → fold result into state
+       └─ check the step's declared output roles are present in state (fail if one is missing)
   │
   └─ psm.mapOutput(state) → final result
 ```
@@ -67,14 +69,25 @@ execute(psm, input, context)
 
 Domain subclasses override only the specific step hooks they need. Deterministic steps (like filtering norms to those relevant to the current case) run as plain code; inference steps are handed to the LLM.
 
+**Declared roles.** Each step can declare the roles it consumes and produces, mirroring the inference structure in CommonKADS:
+
+| Declaration | Meaning |
+|-------------|---------|
+| `inputRoles` | Static knowledge, loaded from the catalog through the task's `role-mappings` |
+| `dynamicInputRoles` | Values produced by earlier steps; the engine reads them from task state and passes them to the step's prompt |
+| `outputRoles` | Values the step must write to task state |
+
+Role names map directly to task-state keys. If a dynamic input is missing before a step runs, or a declared output is missing after it, the step fails with a `TaskExecutionError` that names the role. This makes the data flow between steps explicit instead of depending on field names inside PSM code.
+
 ### Provider layer
 
-Providers implement three interfaces defined in `@commonkads/engine`:
+The engine defines these interfaces; providers and backends implement them:
 
 | Interface | Purpose | Built-in |
 |-----------|---------|---------|
-| `IInferenceProvider` | Send a prompt, receive structured JSON | Ollama (via `@commonkads/provider-ollama`) |
-| `IFileStore` | Resolve knowledge files by path | `LocalFileStore` (built into engine) |
+| `InferenceProvider` | Send a prompt, receive structured JSON | Ollama (via `@commonkads/provider-ollama`) |
+| `IStorageBackend` | Read knowledge files by path | `LocalFileStore` (built into engine) |
+| `ICatalog` | Resolve knowledge models and tasks by id | `LocalCatalog`, `CompositeCatalog` (built into engine) |
 | `IKnowledgeStore` | Semantic search over knowledge passages | stub (future) |
 
 Cloud and commercial LLM providers are in separate packages. Register them at startup:
@@ -133,12 +146,12 @@ Client (HTTP or CLI)
         ├─ step: abstract (LLM)
         │   ├─ reads abstraction.md + norms
         │   ├─ calls InferenceProvider.infer(prompt)
-        │   └─ parses JSON → state.abstractions
+        │   └─ parses JSON → state.derivedValues
         │
         ├─ step: evaluate (LLM)
         │   ├─ reads evaluation.md
         │   ├─ calls InferenceProvider.infer(prompt)
-        │   └─ parses JSON → state.evaluation
+        │   └─ parses JSON → state.normAssessments
         │
         └─ step: conclude (deterministic)
             └─ maps state → final output JSON
@@ -161,7 +174,7 @@ This means any result can be fully reproduced and explained after the fact, even
 
 | What to extend | How |
 |----------------|-----|
-| New LLM provider | Implement `IInferenceProvider`; call `registerProvider()` at startup |
-| New cloud file store | Implement `IFileStore` or `IStorageBackend` |
+| New LLM provider | Implement `InferenceProvider`; call `registerProvider()` at startup |
+| New cloud file store | Implement `IStorageBackend` |
 | New PSM reasoning sequence | Extend `BasePsm`; declare a new `stepNames` list |
 | New knowledge domain | Write domain files + a PSM subclass; no engine changes needed |
