@@ -190,6 +190,6 @@ Test cases live in `<domain-root>/tests/*.yml` and specify inputs and expected o
 
 ### Going further
 
-- See [knowledge-examples](https://github.com/commonkads/knowledge-examples) for three complete worked domains (vital-signs, car-diagnosis, server-monitoring).
+- See [knowledge-examples](https://github.com/commonkads/knowledge-examples) for four complete worked domains (vital-signs, car-diagnosis, server-monitoring, apple-classification).
 - See [concepts.md](concepts.md) for the reasoning behind the PSM templates and knowledge layers.
 - To embed the engine in your own application rather than using the CLI or API, install `@commonkads/engine` and call `RuntimeEngine.execute()` directly.

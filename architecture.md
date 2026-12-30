@@ -59,13 +59,14 @@ execute(psm, input, context)
   └─ psm.mapOutput(state) → final result
 ```
 
-**PSM templates** encode fixed reasoning sequences. The three built-in templates are:
+**PSM templates** encode fixed reasoning sequences. The four built-in templates are:
 
 | Template | Steps | Typical use |
 |----------|-------|------------|
 | Assessment | obtain → specify → abstract → evaluate → conclude | "Is this observation valid/within range?" |
 | Diagnosis | observe → hypothesize → verify → conclude | "What is the root cause of this problem?" |
 | Monitoring | observe → compare → evaluate → conclude | "Is this metric within threshold?" |
+| Classification | generate → specify → obtain → match | "Which of these categories does this case belong to?" |
 
 Domain subclasses override only the specific step hooks they need. Deterministic steps (like filtering norms to those relevant to the current case) run as plain code; inference steps are handed to the LLM.
 

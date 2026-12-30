@@ -53,7 +53,7 @@ CommonKADS is a TypeScript platform for building knowledge-intensive application
 ## How it works at a glance
 
 1. A **knowledge domain** is a directory of text files: a `domain.yml` manifest, an ontology, norms, abstraction rules, and evaluation criteria — all written by domain experts, no code required.
-2. The **engine** loads those files at runtime, selects the right PSM template (Assessment, Diagnosis, or Monitoring), and drives a fixed reasoning sequence.
+2. The **engine** loads those files at runtime, selects the right PSM template (Assessment, Diagnosis, Monitoring, or Classification), and drives a fixed reasoning sequence.
 3. At each inference step the engine sends the relevant knowledge text plus the current case data to an **LLM provider**, which returns a structured JSON result.
 4. Every step logs the exact document versions and reasoning used, giving a complete **audit trail**.
 5. The **runner** CLI or **api-runtime** REST API are the two deployment surfaces.
