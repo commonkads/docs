@@ -2,8 +2,18 @@
 
 ## Table of Contents
 
+- [0.3.0 — 2026-12-30](#030--2026-12-30)
 - [0.2.0 — 2026-12-29](#020--2026-12-29)
 - [0.1.0 — 2026-11-27](#010--2026-11-27)
+
+---
+
+## [0.3.0] — 2026-12-30
+
+- Documented the built-in Classification template (engine 0.8.0): `generate → specify → obtain → match`, which returns a verdict for every candidate category and never selects one
+- Explained why the engine linearizes the CommonKADS candidate loop: one LLM call, and every candidate is evaluated
+- Updated the template counts and lists in the README, architecture overview, and concepts guide from three to four
+- Added the `apple-classification` example domain (knowledge-examples 3.1.1) to the worked-examples list
 
 ---
 

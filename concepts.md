@@ -20,7 +20,7 @@ CommonKADS solves this by separating three concerns that should evolve independe
 
 A PSM defines the implementation steps of a knowledge task — the control structure that drives how a particular class of problem is solved. That structure can include loops, conditionals, and decision points, but the PSM logic itself is kept deliberately simple: branching decisions and domain reasoning live in the inference steps and the domain knowledge that feeds them, not in the PSM. The same PSM serves every domain in its class; only the knowledge files change.
 
-This CommonKADS platform (currently) provides three built-in templates:
+This CommonKADS platform (currently) provides four built-in templates:
 
 ### Assessment
 > "Is this observation valid, within range, or meeting criteria?"
@@ -58,6 +58,22 @@ Steps: **observe → compare → evaluate → conclude**
 - **conclude** — produce a status and any alerts
 
 Example domains: server monitoring, IoT sensor thresholds, SLA tracking.
+
+### Classification
+> "Which of these categories does this case belong to?"
+
+Steps: **generate → specify → obtain → match**
+
+- **generate** — deterministically load the candidate categories from the category model
+- **specify** — deterministically choose which attributes to examine for those candidates
+- **obtain** — deterministically bind the values of those attributes from the case input
+- **match** — LLM judges every candidate against the observed values and returns a verdict for each: `match`, `no-match`, or `unknown`
+
+Classification returns the verdict for every candidate and never ranks or selects one. Choosing a single category is a separate task that can be chained after it.
+
+In the CommonKADS formulation, classification loops over the candidates, specifying, obtaining, and matching one attribute at a time. The engine linearizes that loop: each step handles all candidates in one pass, so the whole task makes a single LLM call and every candidate is evaluated rather than stopping at the first hit.
+
+Example domains: apple variety identification, product categorization, ticket routing.
 
 ### Declared data flow between steps
 
